@@ -1,10 +1,10 @@
-
 import { Stack } from "expo-router";
 import React from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import type { Session } from "@supabase/supabase-js";
-
+import { Provider } from "react-redux";
 import { supabase } from "@/lib/supabase";
+import { store } from "@/store/store";
 import "../../global.css";
 
 export default function RootLayout() {
@@ -18,16 +18,13 @@ export default function RootLayout() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!active) return;
-
       setSession(nextSession);
     });
 
     const restoreSession = async () => {
       try {
         const { data, error } = await supabase.auth.getSession();
-
         if (!active) return;
-
         setSession(error ? null : data.session);
       } catch {
         if (active) {
@@ -51,35 +48,22 @@ export default function RootLayout() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#FF1F3C" />
+        <ActivityIndicator size="large" color="#4F46E5" />
       </View>
     );
   }
 
   return (
-    <Stack>
-      <Stack.Screen
-        name="index"
-        options={{ headerShown: false }}
-      />
-
-      <Stack.Screen
-        name="login"
-        options={{ headerShown: false }}
-      />
-
-      <Stack.Screen
-        name="register"
-        options={{ headerShown: false }}
-      />
-
-     <Stack.Protected guard={session !== null}>
-        <Stack.Screen
-          name="(admin)"
-          options={{ headerShown: false }}
-        />
-      </Stack.Protected>
-    </Stack>
+    <Provider store={store}>
+      <Stack>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+        <Stack.Protected guard={session !== null}>
+          <Stack.Screen name="(admin)" />
+        </Stack.Protected>
+      </Stack>
+    </Provider>
   );
 }
 
