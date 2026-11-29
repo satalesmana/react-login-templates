@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+﻿import { Stack } from "expo-router";
 import React from "react";
 import {
   ActivityIndicator,
@@ -6,8 +6,9 @@ import {
   View,
 } from "react-native";
 import type { Session } from "@supabase/supabase-js";
-
+import { Provider } from "react-redux";
 import { supabase } from "../../lib/supabase";
+import { store } from "./store";
 import "../../global.css";
 
 export default function RootLayout() {
@@ -67,15 +68,17 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="login" />
-      <Stack.Screen name="register" />
+    <Provider store={store}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
 
-      <Stack.Protected guard={session !== null}>
-        <Stack.Screen name="(admin)" />
-      </Stack.Protected>
-    </Stack>
+        <Stack.Protected guard={session !== null}>
+          <Stack.Screen name="(admin)" />
+        </Stack.Protected>
+      </Stack>
+    </Provider>
   );
 }
 
