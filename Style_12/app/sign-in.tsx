@@ -1,3 +1,7 @@
+// app/sign-in.tsx
+// Tampilan TIDAK diubah. Tambahan versi Redux: habis login Supabase berhasil,
+// email user disimpan ke Redux store pakai dispatch(setUser(...)),
+// terus langsung lempar ke /beranda (bukan /main lagi).
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -12,9 +16,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Checkbox from '../components/Checkbox';
 import InputField from '../components/InputField';
 import PrimaryButton from '../components/PrimaryButton';
+import { setUser } from '../lib/slices/authSlice';
+import { useAppDispatch } from '../lib/store';
 import { supabase } from '../lib/supabase';
 
 export default function SignInScreen() {
+  const dispatch = useAppDispatch();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
@@ -32,7 +39,8 @@ export default function SignInScreen() {
       Alert.alert('Login gagal', error.message);
       return;
     }
-    router.replace('/main');
+    dispatch(setUser(email.trim()));
+    router.replace('/beranda');
   };
 
   return (
