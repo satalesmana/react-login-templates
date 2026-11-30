@@ -33,6 +33,14 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PayNex membutuhkan akses galeri untuk melampirkan foto struk.",
+          "cameraPermission": "PayNex membutuhkan akses kamera untuk memotret struk.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {
