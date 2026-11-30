@@ -23,18 +23,20 @@ begin
   end loop;
 end $$;
 
+-- Catatan: kolom dompet."userId" bertipe TEXT, sedangkan auth.uid()
+-- bertipe UUID, jadi auth.uid() perlu diubah ke text (::text).
 create policy "dompet: lihat milik sendiri" on public.dompet
-  for select to authenticated using (auth.uid() = "userId");
+  for select to authenticated using (auth.uid()::text = "userId");
 
 create policy "dompet: tambah milik sendiri" on public.dompet
-  for insert to authenticated with check (auth.uid() = "userId");
+  for insert to authenticated with check (auth.uid()::text = "userId");
 
 create policy "dompet: ubah milik sendiri" on public.dompet
   for update to authenticated
-  using (auth.uid() = "userId") with check (auth.uid() = "userId");
+  using (auth.uid()::text = "userId") with check (auth.uid()::text = "userId");
 
 create policy "dompet: hapus milik sendiri" on public.dompet
-  for delete to authenticated using (auth.uid() = "userId");
+  for delete to authenticated using (auth.uid()::text = "userId");
 
 
 -- ---------------------------------------------------------------------
@@ -92,12 +94,12 @@ begin
   if new.type = 'in' then
     update public.dompet
        set balance = balance + new.amount, updated_at = now()
-     where id = new."dompetId" and "userId" = new."userId"
+     where id = new."dompetId" and "userId" = new."userId"::text
     returning balance into saldo_baru;
   else
     update public.dompet
        set balance = balance - (new.amount + new.fee), updated_at = now()
-     where id = new."dompetId" and "userId" = new."userId"
+     where id = new."dompetId" and "userId" = new."userId"::text
     returning balance into saldo_baru;
   end if;
 
