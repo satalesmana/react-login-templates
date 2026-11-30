@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/ui": "~57.0.23",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@reduxjs/toolkit": "^2.15.0",
     "@supabase/supabase-js": "^2.118.0",
     "expo": "~57.0.28",
     "expo-constants": "~57.0.21",
@@ -12,6 +13,7 @@
     "expo-font": "~57.0.4",
     "expo-glass-effect": "~57.0.4",
     "expo-image": "~57.0.5",
+    "expo-image-picker": "~57.0.22",
     "expo-linking": "~57.0.12",
     "expo-router": "~57.0.26",
     "expo-splash-screen": "~57.0.10",
@@ -29,7 +31,8 @@
     "react-native-screens": "~4.26.0",
     "react-native-url-polyfill": "^4.0.0",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.10.1"
+    "react-native-worklets": "0.10.1",
+    "react-redux": "^9.3.1"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
